@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamil Vanan — Full Stack Developer</title>
+<meta name="description" content="Tamil Vanan — Full Stack Developer specializing in .NET, ASP.NET, C#, and modern frontend engineering. View projects, skills, and experience.">
+<meta name="keywords" content="Tamil Vanan, Full Stack Developer, .NET Developer, ASP.NET, C#, Web Developer, Portfolio">
+<meta name="author" content="Tamil Vanan">
+<meta property="og:title" content="Tamil Vanan — Full Stack Developer">
+<meta property="og:description" content="Full Stack Developer specializing in .NET, ASP.NET, C#, and modern frontend engineering.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1120">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= LOADING SCREEN ================= -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-logo">TV<span class="loader-dot">.</span></div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill" id="loaderFill"></div>
+    </div>
+    <div class="loader-percent" id="loaderPercent">0%</div>
+  </div>
+</div>
+
+<!-- ================= SCROLL PROGRESS ================= -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ================= CURSOR GLOW ================= -->
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ================= BACKGROUND LAYERS ================= -->
+<div class="bg-layers" aria-hidden="true">
+  <div class="bg-gradient"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="grid-overlay"></div>
+  <canvas id="particleCanvas"></canvas>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo">Tamil<span>Vanan</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active" data-section="home">Home</a>
+      <a href="#about" class="nav-link" data-section="about">About</a>
+      <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+      <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+      <a href="#education" class="nav-link" data-section="education">Education</a>
+      <a href="#certifications" class="nav-link" data-section="certifications">Certifications</a>
+      <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="nav-cta">Let's Talk</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= MOBILE MENU ================= -->
+<div class="mobile-menu" id="mobileMenu">
+  <nav class="mobile-nav">
+    <a href="#home" class="mobile-link">Home</a>
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#skills" class="mobile-link">Skills</a>
+    <a href="#projects" class="mobile-link">Projects</a>
+    <a href="#education" class="mobile-link">Education</a>
+    <a href="#certifications" class="mobile-link">Certifications</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </nav>
+</div>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-container">
+    <div class="hero-content reveal-up">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available for new opportunities
+      </div>
+
+      <h1 class="hero-title">
+        Hi, I'm <span class="gradient-text">Tamil Vanan</span>
+      </h1>
+
+      <h2 class="hero-role">
+        <span id="typedRole">Full Stack Developer</span><span class="typed-cursor">|</span>
+      </h2>
+
+      <p class="hero-desc">
+        I build fast, reliable web applications end-to-end — from clean React
+        interfaces to robust ASP.NET Core APIs. Computer Science graduate,
+        Chennai-based, and always shipping something new.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary" id="downloadResume">
+          <i class="fa-solid fa-download"></i>
+          <span>Download Resume</span>
+        </a>
+        <a href="#contact" class="btn btn-outline">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Contact Me</span>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-count="2">0</span>
+          <span class="stat-label">Projects Built</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-count="10">0</span>
+          <span class="stat-label">Technologies</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" data-count="1">0</span>
+          <span class="stat-label">Certification</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal-up" data-delay="200">
+      <div class="orbit-scene">
+        <div class="orbit-core">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <div class="orbit-ring ring-1">
+          <div class="orbit-chip chip-cs"><i class="fa-solid fa-hashtag"></i><span>C#</span></div>
+        </div>
+        <div class="orbit-ring ring-2">
+          <div class="orbit-chip chip-react"><i class="fa-brands fa-react"></i><span>React</span></div>
+        </div>
+        <div class="orbit-ring ring-3">
+          <div class="orbit-chip chip-dotnet"><i class="fa-solid fa-layer-group"></i><span>.NET</span></div>
+        </div>
+        <div class="orbit-ring ring-4">
+          <div class="orbit-chip chip-sql"><i class="fa-solid fa-database"></i><span>SQL</span></div>
+        </div>
+        <div class="glass-card float-card card-1">
+          <i class="fa-brands fa-js"></i>
+          <span>JavaScript</span>
+        </div>
+        <div class="glass-card float-card card-2">
+          <i class="fa-brands fa-git-alt"></i>
+          <span>Git &amp; GitHub</span>
+        </div>
+        <div class="glass-card float-card card-3">
+          <i class="fa-solid fa-diagram-project"></i>
+          <span>REST APIs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+    <span class="scroll-text">Scroll</span>
+    <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+  </a>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">About Me</span>
+      <h2 class="section-title">Turning ideas into <span class="gradient-text">working software</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text reveal-up">
+        <p>
+          I'm a Computer Science graduate and Full Stack Developer based in
+          Chennai, India, with hands-on experience across C#, ASP.NET Core,
+          ASP.NET Core MVC, Entity Framework Core, React.js, and SQL Server.
+          I care about writing clean, maintainable code and building
+          interfaces that feel effortless to use.
+        </p>
+        <p>
+          My recent training at Besant Technologies sharpened my ability to
+          design RESTful APIs, manage relational databases, and connect a
+          polished frontend to a dependable backend — covering the entire
+          HTTP request-response lifecycle from routing to rendering.
+        </p>
+        <p>
+          I'm driven by problems worth solving. Whether it's debugging a
+          tricky CORS issue or refining a component's UX, I enjoy the process
+          as much as the outcome — and I'm always learning something new.
+        </p>
+
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <div class="highlight-icon"><i class="fa-solid fa-code"></i></div>
+            <div>
+              <h4>Clean Code</h4>
+              <p>Readable, maintainable, well-structured</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
+            <div>
+              <h4>Problem Solving</h4>
+              <p>Breaking down complexity, methodically</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+            <div>
+              <h4>Responsive Design</h4>
+              <p>Interfaces that adapt to every screen</p>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <h4>Always Learning</h4>
+              <p>New tools, frameworks, and techniques</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-panel reveal-up" data-delay="150">
+        <div class="glass-panel">
+          <div class="panel-row">
+            <span class="panel-label"><i class="fa-solid fa-user"></i> Name</span>
+            <span class="panel-value">Tamil Vanan</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label"><i class="fa-solid fa-briefcase"></i> Role</span>
+            <span class="panel-value">Full Stack Developer</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label"><i class="fa-solid fa-location-dot"></i> Location</span>
+            <span class="panel-value">Chennai, India</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label"><i class="fa-solid fa-envelope"></i> Email</span>
+            <span class="panel-value">tamilvanann07@gmail.com</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label"><i class="fa-solid fa-phone"></i> Phone</span>
+            <span class="panel-value">+91 6374716594</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-label"><i class="fa-solid fa-circle-check"></i> Status</span>
+            <span class="panel-value status-open">Open to work</span>
+          </div>
+          <a href="#" class="btn btn-primary btn-block" id="downloadResume2">
+            <i class="fa-solid fa-download"></i><span>Download Resume</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Skills</span>
+      <h2 class="section-title">Tools I use to <span class="gradient-text">build things</span></h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card reveal-up">
+        <div class="skill-card-head">
+          <div class="skill-cat-icon"><i class="fa-solid fa-code"></i></div>
+          <h3>Frontend</h3>
+        </div>
+        <div class="skill-list">
+          <div class="skill-row">
+            <div class="skill-row-top">
+              <span><i class="fa-brands fa-html5"></i> HTML5</span>
+              <span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top">
+              <span><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+              <span class="skill-pct">88%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top">
+              <span><i class="fa-brands fa-js"></i> JavaScript</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal-up" data-delay="100">
+        <div class="skill-card-head">
+          <div class="skill-cat-icon"><i class="fa-solid fa-server"></i></div>
+          <h3>Backend</h3>
+        </div>
+        <div class="skill-list">
+          <div class="skill-row">
+            <div class="skill-row-top">
+              <span><i class="fa-solid fa-hashtag"></i> C#</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top">
+              <span><i class="fa-solid fa-layer-group"></i> ASP.NET Core</span>
+              <span class="skill-pct">82%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-width="82"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top">
+              <span><i class="fa-solid fa-diagram-project"></i> ASP.NET MVC</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal-up" data-delay="200">
+        <div class="skill-card-head">
+          <div class="skill-cat-icon"><i class="fa-solid fa-database"></i></div>
+          <h3>Database</h3>
+        </div>
+        <div class="skill-list">
+          <div class="skill-row">
+            <div class="skill-row-top">
+              <span><i class="fa-solid fa-database"></i> SQL Server</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-width="80"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top">
+              <span><i class="fa-solid fa-table"></i> Entity Framework Core</span>
+              <span class="skill-pct">75%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-width="75"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top">
+              <span><i class="fa-solid fa-magnifying-glass"></i> LINQ</span>
+              <span class="skill-pct">72%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-width="72"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-card reveal-up" data-delay="300">
+        <div class="skill-card-head">
+          <div class="skill-cat-icon"><i class="fa-solid fa-toolbox"></i></div>
+          <h3>Tools</h3>
+        </div>
+        <div class="skill-list">
+          <div class="skill-row">
+            <div class="skill-row-top">
+              <span><i class="fa-brands fa-git-alt"></i> Git</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top">
+              <span><i class="fa-brands fa-github"></i> GitHub</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-row-top">
+              <span><i class="fa-solid fa-code"></i> VS Code</span>
+              <span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Projects</span>
+      <h2 class="section-title">Things I've <span class="gradient-text">built</span></h2>
+    </div>
+
+    <div class="filter-bar reveal-up">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+      <button class="filter-btn" data-filter="frontend">Frontend</button>
+      <button class="filter-btn" data-filter="academic">Academic</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+
+      <article class="project-card reveal-up" data-category="fullstack">
+        <div class="project-thumb">
+          <div class="thumb-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="project-overlay">
+            <a href="https://github.com/tamilvanan-web/Authentification" target="_blank" rel="noopener" class="overlay-btn" aria-label="View GitHub repository">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="#" class="overlay-btn" aria-label="Live demo not yet available">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>User Authentication &amp; Dashboard System</h3>
+          <p>Full-stack app with secure login/registration, credential validation, and role-based dashboard routing via a REST API backend.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">React.js</span>
+            <span class="tech-tag">C#</span>
+            <span class="tech-tag">ASP.NET Web API</span>
+            <span class="tech-tag">SQL Server</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/tamilvanan-web/Authentification" target="_blank" rel="noopener" class="project-link">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a href="#" class="project-link muted">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal-up" data-category="academic" data-delay="100">
+        <div class="project-thumb">
+          <div class="thumb-icon"><i class="fa-solid fa-utensils"></i></div>
+          <div class="project-overlay">
+            <a href="https://github.com/tamilvanan-web" target="_blank" rel="noopener" class="overlay-btn" aria-label="View GitHub repository">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="#" class="overlay-btn" aria-label="Live demo not yet available">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Find My Food</h3>
+          <p>Location-based food discovery app with real-time Google Maps search, category filters, and secure admin/user login.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">HTML</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">PHP</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">Google Maps API</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/tamilvanan-web" target="_blank" rel="noopener" class="project-link">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a href="#" class="project-link muted">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal-up" data-category="fullstack academic" data-delay="200">
+        <div class="project-thumb">
+          <div class="thumb-icon"><i class="fa-solid fa-user-graduate"></i></div>
+          <div class="project-overlay">
+            <a href="#" class="overlay-btn" aria-label="Repository coming soon"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="overlay-btn" aria-label="Live demo coming soon"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Student Management System</h3>
+          <p>Concept build for managing student records, attendance, and grades with an ASP.NET Core MVC admin panel.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">ASP.NET MVC</span>
+            <span class="tech-tag">EF Core</span>
+            <span class="tech-tag">SQL Server</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link muted"><i class="fa-brands fa-github"></i> Coming Soon</a>
+            <a href="#" class="project-link muted"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal-up" data-category="fullstack" data-delay="300">
+        <div class="project-thumb">
+          <div class="thumb-icon"><i class="fa-solid fa-people-roof"></i></div>
+          <div class="project-overlay">
+            <a href="#" class="overlay-btn" aria-label="Repository coming soon"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="overlay-btn" aria-label="Live demo coming soon"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Employee Management System</h3>
+          <p>In-progress build for tracking employee records, departments, and payroll using ASP.NET Core Web API and React.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">React.js</span>
+            <span class="tech-tag">ASP.NET Core</span>
+            <span class="tech-tag">SQL Server</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link muted"><i class="fa-brands fa-github"></i> Coming Soon</a>
+            <a href="#" class="project-link muted"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal-up" data-category="frontend" data-delay="400">
+        <div class="project-thumb">
+          <div class="thumb-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+          <div class="project-overlay">
+            <a href="#" class="overlay-btn" aria-label="Repository coming soon"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="overlay-btn" aria-label="Live demo coming soon"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Weather App</h3>
+          <p>Lightweight weather lookup tool with a clean React UI, built to practice API integration and async state handling.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">React.js</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">REST API</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link muted"><i class="fa-brands fa-github"></i> Coming Soon</a>
+            <a href="#" class="project-link muted"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal-up" data-category="frontend" data-delay="500">
+        <div class="project-thumb">
+          <div class="thumb-icon"><i class="fa-solid fa-list-check"></i></div>
+          <div class="project-overlay">
+            <a href="#" class="overlay-btn" aria-label="Repository coming soon"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="overlay-btn" aria-label="Live demo coming soon"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+        <div class="project-body">
+          <h3>Todo Application</h3>
+          <p>Task manager with local persistence, filtering, and drag-to-reorder — built to sharpen core JavaScript fundamentals.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">HTML</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link muted"><i class="fa-brands fa-github"></i> Coming Soon</a>
+            <a href="#" class="project-link muted"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section class="section" id="education">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Education</span>
+      <h2 class="section-title">Academic <span class="gradient-text">background</span></h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item reveal-up">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card glass-panel">
+          <span class="timeline-year">2022 — 2025</span>
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <p class="timeline-org"><i class="fa-solid fa-building-columns"></i> Karan Arts and Science College, Tiruvannamalai</p>
+          <p class="timeline-desc">Graduated with a CGPA of 7.0 / 10.0. Focused coursework in programming fundamentals, data structures, database management, and web technologies.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">CGPA 7.0/10.0</span>
+            <span class="tech-tag">Web Technologies</span>
+            <span class="tech-tag">Database Systems</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-up" data-delay="150">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card glass-panel">
+          <span class="timeline-year">Aug 2025 — Feb 2026</span>
+          <h3>Full Stack .NET Developer Training</h3>
+          <p class="timeline-org"><i class="fa-solid fa-building-columns"></i> Besant Technologies, Chennai</p>
+          <p class="timeline-desc">Intensive hands-on training in C#, ASP.NET Core MVC, Web API, React.js, and SQL Server — including CRUD operations, EF Core migrations, and Git workflows.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">ASP.NET Core</span>
+            <span class="tech-tag">React.js</span>
+            <span class="tech-tag">SQL Server</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICATIONS ================= -->
+<section class="section" id="certifications">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Certifications</span>
+      <h2 class="section-title">Verified <span class="gradient-text">credentials</span></h2>
+    </div>
+
+    <div class="cert-grid">
+      <div class="cert-card reveal-up">
+        <div class="cert-ribbon"><i class="fa-solid fa-certificate"></i></div>
+        <h3>Full Stack .NET Development with MySQL</h3>
+        <p class="cert-issuer">Besant Technologies</p>
+        <p class="cert-date"><i class="fa-regular fa-calendar"></i> 2026</p>
+        <div class="cert-footer">
+          <span class="cert-badge"><i class="fa-solid fa-circle-check"></i> Verified</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACHIEVEMENTS STRIP ================= -->
+<section class="section achievements-strip">
+  <div class="container">
+    <div class="achieve-grid">
+      <div class="achieve-item reveal-up">
+        <i class="fa-solid fa-layer-group"></i>
+        <p>Built end-to-end full-stack apps with ASP.NET Core, React.js &amp; SQL Server</p>
+      </div>
+      <div class="achieve-item reveal-up" data-delay="100">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <p>Completed industry-oriented Full Stack .NET training with real project work</p>
+      </div>
+      <div class="achieve-item reveal-up" data-delay="200">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <p>Delivered responsive, user-friendly interfaces following modern practices</p>
+      </div>
+      <div class="achieve-item reveal-up" data-delay="300">
+        <i class="fa-solid fa-arrow-trend-up"></i>
+        <p>Continuously growing technical skills through self-driven projects</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head reveal-up">
+      <span class="section-tag">Contact</span>
+      <h2 class="section-title">Let's build something <span class="gradient-text">great together</span></h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal-up">
+        <p class="contact-lead">
+          Have a role, project, or idea in mind? I'd love to hear about it.
+          Reach out through any of these channels — I try to respond within a day.
+        </p>
+
+        <a href="mailto:tamilvanann07@gmail.com" class="contact-card">
+          <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">tamilvanann07@gmail.com</span>
+          </div>
+        </a>
+
+        <a href="tel:+916374716594" class="contact-card">
+          <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <span class="contact-label">Phone</span>
+            <span class="contact-value">+91 6374716594</span>
+          </div>
+        </a>
+
+        <div class="contact-card no-hover">
+          <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <span class="contact-label">Location</span>
+            <span class="contact-value">Chennai, Tamil Nadu, India</span>
+          </div>
+        </div>
+
+        <a href="https://linkedin.com/in/tamilvanan7" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+          <div>
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">linkedin.com/in/tamilvanan7</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/tamilvanan-web" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
+          <div>
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">github.com/tamilvanan-web</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="contact-form-wrap reveal-up" data-delay="150">
+        <form class="contact-form glass-panel" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" name="name" placeholder="Your full name" autocomplete="name">
+            <span class="form-error" id="err-name"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" placeholder="you@example.com" autocomplete="email">
+            <span class="form-error" id="err-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="cf-subject">Subject</label>
+            <input type="text" id="cf-subject" name="subject" placeholder="What's this about?" autocomplete="off">
+            <span class="form-error" id="err-subject"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" placeholder="Tell me about your project or opportunity..."></textarea>
+            <span class="form-error" id="err-message"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+            <span class="btn-text"><i class="fa-solid fa-paper-plane"></i> Send Message</span>
+          </button>
+
+          <div class="form-success" id="formSuccess">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Message sent! I'll get back to you soon.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container footer-container">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo">Tamil<span>Vanan</span></a>
+      <p>Full Stack Developer crafting clean, reliable web experiences from Chennai, India.</p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer-social">
+      <h4>Connect</h4>
+      <div class="social-icons">
+        <a href="https://github.com/tamilvanan-web" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/in/tamilvanan7" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="mailto:tamilvanann07@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="tel:+916374716594" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Tamil Vanan. All rights reserved.</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
